@@ -1,0 +1,51 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local GuiService = game:GetService("GuiService")
+local Camera = workspace.CurrentCamera
+
+local function leftClickCenter()
+    -- Get the current screen resolution
+    local viewportSize = Camera.ViewportSize
+    
+    -- Account for the top bar GUI inset so the click is truly centered
+    local guiInset = GuiService:GetGuiInset()
+    
+    local centerX = viewportSize.X / 2
+    local centerY = (viewportSize.Y / 2) + (guiInset.Y / 2)
+
+    -- Press and release the left mouse button at the center coordinates
+    VirtualInputManager:SendMouseButtonEvent(centerX, centerY, 0, true, game, 0)
+    task.wait(0.05)
+    VirtualInputManager:SendMouseButtonEvent(centerX, centerY, 0, false, game, 0)
+end
+
+local function teleportToPlayer(username)
+    local target = Players:FindFirstChild(username)
+
+    if target and target.Character and LocalPlayer.Character then
+        local targetHRP = target.Character:FindFirstChild("HumanoidRootPart")
+        local myHRP = LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+        local character = player.Character
+        local root = character and character:FindFirstChild("HumanoidRootPart")
+        local pos = root.CFrame
+        if targetHRP and myHRP then
+            local position = targetHRP.Position - targetHRP.CFrame.LookVector * 3
+            local offset = Vector3.new(0, 10, 0)
+            myHRP.CFrame = CFrame.lookAt(
+                position + offset,
+                targetHRP.Position
+            )
+            task.wait(0.05)
+            leftClickCenter()
+            myHRP.CFrame = CFrame.lookAt(
+                pos,
+                targetHRP.Position
+            )
+
+        end
+    end
+end
+
+teleportToPlayer("sendkoin")

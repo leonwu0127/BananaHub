@@ -317,6 +317,17 @@ if game.GameId == 10563114921 then
     end)
 end
 
+if game.GameId == 6035872082 then
+    addMenuButton(
+        2,
+        "Player Selector",
+        "Scan and select players in the server",
+        function()
+            openFeature("Player Selector", "PlayerSelector.lua")
+        end
+    )
+end
+
 -- Works in every game
 addMenuButton(50, "Click TP", "Any game: press a key to teleport to your mouse", function()
     openFeature("Click TP", "ClickTP.lua")
